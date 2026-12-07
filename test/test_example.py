@@ -23,4 +23,4 @@ def test_get_started_link(page: Page):
 # pytest filename.py
 # pytest -k testcase_name
 # pytest --numprocesses 2    ----> parallel execution (first execute this command "pip install pytest-xdist")
-# and in place of 2 we can also use 'auto' this will use the number of cpu in the machine.
+# and in place of 2 we can also use 'auto' this will use the number of cpu in the machine
