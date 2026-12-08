@@ -15,12 +15,3 @@ def test_get_started_link(page: Page):
 
     # Expects page to have a heading with the name of Installation.
     expect(page.get_by_role("heading", name="Installation")).to_be_visible()
-
-
-########################## NOTE ############################
-# --browser --> to use for different browser (eg : webkit, firefox, chrome, safari)
-# --headed ----> to see the UI part
-# pytest filename.py
-# pytest -k testcase_name
-# pytest --numprocesses 2    ----> parallel execution (first execute this command "pip install pytest-xdist")
-# and in place of 2 we can also use 'auto' this will use the number of cpu in the machine
