@@ -21,5 +21,10 @@ get_by_test_id() to locate an element based on its data-testid attribute (other 
 fill() is used to type in the input field.
 
 === locator by css and xpath only use if above build in doesn't work 
+we have filters in css and xpath selector 
 
-9th episode -> half 
+# Browser navigation 
+page.go_back()
+go_forward()
+reload()
+
