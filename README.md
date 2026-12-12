@@ -28,3 +28,20 @@ page.go_back()
 go_forward()
 reload()
 
+# results traced 
+> pytest --tracing=on
+> options we have for this is on, off, retain-on-failure(only keep failure trace and remove successfull one)
+> playwright show-trace trace.zip
+
+# sync and async 
+sync : step by step manner it will execute the code of lines 
+async : it will execute the lines of code in cocurrent manner 
+**_from playwright.sync_api import Page_** depending on this we use sync_api or async_api call
+![img.png](img.png)
+
+# alerts 
+need to start with this then click for awaking the alert 
+page.once("dialog", lambda dialog:dialog.accept())  --> accept alert 
+page.once("dialog", lambda dialog: dialog.dismiss())   --> cancel alert 
+page.once("dialog", lambda dialog: dialog.accept("playwright python course")) --> accept with a message
+
