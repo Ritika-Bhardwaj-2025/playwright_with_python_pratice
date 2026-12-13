@@ -6,6 +6,7 @@ A practice project for Playwright with Python.
  --headed ----> to see the UI part
  pytest filename.py
  pytest -k testcase_name
+ pytest -s -k testcase_name  ----> to see the print statement in console
  pytest --numprocesses 2    ----> parallel execution (first execute this command "pip install pytest-xdist")
  and in place of 2 we can also use 'auto' this will use the number of cpu in the machine
 
@@ -45,3 +46,11 @@ page.once("dialog", lambda dialog:dialog.accept())  --> accept alert
 page.once("dialog", lambda dialog: dialog.dismiss())   --> cancel alert 
 page.once("dialog", lambda dialog: dialog.accept("playwright python course")) --> accept with a message
 
+# backend network service 
+want to know which backend service is failing need to adda a library which is urllib
+ - _from urllib.parse import urljoin_
+ - response = page.request.get(urljoin(page.url, src))
+
+# extensions for playwright 
+- selector hub - for locators extraction 
+- playwright crx - for recording the test cases and generating code in different languages
