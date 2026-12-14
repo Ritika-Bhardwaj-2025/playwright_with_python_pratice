@@ -54,3 +54,7 @@ want to know which backend service is failing need to adda a library which is ur
 # extensions for playwright 
 - selector hub - for locators extraction 
 - playwright crx - for recording the test cases and generating code in different languages
+
+# screnscast
+where cool tool for giving a demo to business team or client, we can use this to record the test case execution 
+and share it with them.
