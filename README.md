@@ -58,3 +58,19 @@ want to know which backend service is failing need to adda a library which is ur
 # screnscast
 where cool tool for giving a demo to business team or client, we can use this to record the test case execution 
 and share it with them.
+
+# the timeout landscape 
+1. test timeout - @pytest.mark.timeout(10000)  ----> this is for test case level timeout, [pytest] timeout = 10000  ----> this is for pytest.ini level timeout
+2. action timeout - page.locator("locator").click(timeout=10000)  ----> this is for action level timeout, page.set_default_timeout(10000)  ----> this is for page level timeout
+3. navigation timeout - page.goto("url", timeout=10000)  ----> this is for navigation level timeout, page.set_default_navigation_timeout(10000)  ----> this is for page level navigation timeout
+4. expect timeout - expect(page.locator("locator")).to_have_text("text", timeout=10000)  ----> this is for expect level timeout, expect.set_options(10000)  ----> this is for expect level timeout (import expect)
+5. page timeout - page.set_default_timeout(10000)  ----> this is for page level timeout
+6. explicit wait timeout - page.wait_for_timeout(10000)  ----> this is for explicit wait level timeout
+
+Note : expect timeout default time is 5s
+Note : page level timeout overrides the global configuration timeout
+Note : wai_for_timeout() is a trap , understand expect can be used for auto waiting timeouts
+
+timeout hierarchy : test timeout > action timeout > page level timeout > navigation timeout > expect timeout > explicit wait timeout
+
+![img_1.png](img_1.png)
