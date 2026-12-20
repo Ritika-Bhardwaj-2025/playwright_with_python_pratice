@@ -74,3 +74,8 @@ Note : wai_for_timeout() is a trap , understand expect can be used for auto wait
 timeout hierarchy : test timeout > action timeout > page level timeout > navigation timeout > expect timeout > explicit wait timeout
 
 ![img_1.png](img_1.png)
+
+# API chaining 
+when you post something and want to get the response of that post request and want to use that response in next request,
+we can use chaining concept for this.
+  ![img_2.png](img_2.png)
