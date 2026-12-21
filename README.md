@@ -79,3 +79,18 @@ timeout hierarchy : test timeout > action timeout > page level timeout > navigat
 when you post something and want to get the response of that post request and want to use that response in next request,
 we can use chaining concept for this.
   ![img_2.png](img_2.png)
+
+# how mock api getting executed 
+But JavaScript needs a browser page to execute in.
+
+Think of it like this:
+- Playwright = Your teacher.
+- Browser = Your classroom.
+- Page = Your blackboard.
+- JavaScript = What you write on the blackboard.
+You cannot ask the blackboard to execute something if you haven't created a classroom.
+Browsers have security rules called CORS. These rules control which websites can communicate with which servers.
+
+# pytest fixture 
+it helps for the testcase to be avaliable for the other testcases to use it, so that we can avoid code duplication 
+and make the code more readable and maintainable.

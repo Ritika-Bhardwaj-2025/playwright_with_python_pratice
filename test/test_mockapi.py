@@ -8,17 +8,25 @@ def test_mock_user(page: Page):
         "status" : "inactive"
     }
 
+    page.goto("https://gorest.co.in")
     page.route("**/public/v3/users", lambda route: route.fulfill(
         status=201,
-        content_type='application/json',
-        data=json.dumps(mock_data)
+        content_type="application/json",
+        body=json.dumps(mock_data)
     ))
 
     with page.expect_response("**/public/v3/users") as response_info:
         page.evaluate("""
-            fetch("https://gorest.co.in/public/v3/users", {method: "POST"})
+            async () => {
+                await fetch("https://gorest.co.in/public/v3/users", {
+                    method: "POST"
+                });
+            }
         """)
 
-    body = response_info.value.json()
-    assert response_info.value.status == 201
+    response = response_info.value
+    body = response.json()
+    assert response.status == 201
     assert body["name"] == mock_data["name"]
+    print("Status:", response.status)
+    print("Response:", body)
