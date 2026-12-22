@@ -94,3 +94,30 @@ Browsers have security rules called CORS. These rules control which websites can
 # pytest fixture 
 it helps for the testcase to be avaliable for the other testcases to use it, so that we can avoid code duplication 
 and make the code more readable and maintainable.
+
+# pytest html report 
+- pytest test/test_browser_context.py --html=reports/report.html --self-contained-html
+- to generate automatic test reports for every execution you do just add a file pytest.ini and add the this inside.
+> [pytest]
+> addopts = --html=reports/report.html --self-contained-html
+- conftest.py to change the report name dynamically based on the date and time of execution.
+
+# pytest marker 
+- sanity: a small set of basic checks to confirm the application is working.
+- smoke: critical tests that verify the main features after a build or deployment.
+- regression: a broader suite that checks existing functionality after changes.
+- skip(reason = "reason for skipping") : to skip the test case execution
+- skipif(condition, reason = "reason for skipping") : to skip the test case execution based on a condition
+- xfail(reason = "reason for skipping") : to skip the test case execution and mark it as expected failure, if reported 
+a bug in the application and want to skip the test case execution until the bug is fixed, we can use this marker
+> 'pytest -m smoke' or 'pytest -m "smoke or regression"'
+
+# what is Page Object Model (POM) ?
+Page Object Model (POM) is a design pattern in test automation that creates an object 
+repository for web UI elements. It helps in reducing code duplication and 
+improves test maintenance. In POM, each web page of the application is represented by a 
+separate class, and the elements on that page are defined as variables within that class. 
+The actions that can be performed on those elements are defined as methods within 
+the same class. This way, if the UI changes, only the page class needs to be updated, 
+and the test scripts remain unaffected. POM enhances code readability, maintainability, 
+and reusability, making it easier to manage and scale automated tests.
